@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iain George: microbiologist and tinkerer</title>
+<meta name="description" content="Iain George is a quality and food safety microbiologist in Denver, Colorado who teaches synthetic biology and builds things at home.">
+<link rel="canonical" href="https://iaingeorge.ca/">
+<meta property="og:title" content="Iain George"><meta property="og:type" content="website"><meta property="og:url" content="https://iaingeorge.ca/">
+<meta property="og:description" content="Microbiologist by day, tinkerer the rest of the time."><meta property="og:image" content="https://iaingeorge.ca/images/iain-portrait.jpeg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%234b2079'/%3E%3Ccircle cx='16' cy='16' r='11' fill='%23f2b93b'/%3E%3Ccircle cx='13' cy='14' r='3.5' fill='%234b2079'/%3E%3Ccircle cx='20' cy='19' r='2.5' fill='%23d9456f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Nunito+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE warm, personal, a little playful; a scientist who tinkers
+   IDEA a Gram-stained agar plate: microbiology by day, circuits by night
+   PICTURE one large petri dish, colonies on one half turning into circuit traces on the other
+   COLOUR crystal violet field, safranin pink accent, agar amber support, white ground
+   TYPE Fraunces display + Nunito Sans text
+   LAYOUT violet hero band, title top-left, dish cropped off the right edge; phone stacks title then dish */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#15101c);
+--ink:light-dark(#1d1626,#f3eef8);
+--soft:light-dark(#5e5470,#c3b8d2);
+--violet:light-dark(#4b2079,#2a1245);
+--violet-ink:#f6f0ff;
+--pink:light-dark(#d9456f,#ff7aa0);
+--amber:light-dark(#f2b93b,#e8ad2c);
+--agar:light-dark(#fbe6a6,#5a4520);
+--panel:light-dark(#f6f1fb,#1f1829);
+--line:light-dark(#e3d9ee,#33284a)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+img,svg{max-width:100%}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(40px,6vw,88px);padding-inline:max(5vw,16px)}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:700;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h2{font-size:clamp(32px,4.4vw,48px);margin-bottom:18px}
+h3{font-size:24px;font-weight:600}
+p{margin:0 0 14px;max-width:66ch}
+nav{position:sticky;top:0;z-index:5;background:var(--violet);color:var(--violet-ink);padding-inline:max(5vw,16px)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 18px;min-height:60px}
+nav .me{font-family:Fraunces,Georgia,serif;font-weight:700;font-size:20px;text-decoration:none}
+nav ul{display:flex;flex-wrap:wrap;gap:2px;list-style:none;margin:0;padding:0}
+nav ul a{display:block;padding:10px 12px;border-radius:8px;text-decoration:none;font-weight:600;font-size:15px}
+nav ul a:hover,nav ul a:focus-visible{background:rgba(255,255,255,.14);outline:none}
+.hero{background:var(--violet);color:var(--violet-ink);position:relative;overflow:hidden;padding-top:clamp(24px,4vw,56px);padding-bottom:0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:end;gap:24px}
+.hero .txt{padding-bottom:clamp(40px,6vw,96px)}
+.hero h1{font-size:clamp(46px,7vw,84px);margin-bottom:20px}
+.hero .lede{font-size:clamp(18px,2vw,21px);color:#e4d7f5;max-width:30em}
+.hero .lede b{color:#fff}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;font-weight:800;text-decoration:none;font-size:16px}
+.btn.solid{background:var(--amber);color:#2a1a05}
+.btn.ghost{border:2px solid rgba(255,255,255,.5);color:#fff}
+.btn:hover,.btn:focus-visible{transform:translateY(-1px);outline:3px solid #fff;outline-offset:2px}
+.dish{position:relative;aspect-ratio:1/1;width:118%;max-width:none;margin-right:-18%;margin-bottom:-14%}
+.dish svg{width:100%;height:100%;display:block}
+.about .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.portrait{width:148px;height:148px;border-radius:50%;object-fit:cover;border:5px solid var(--amber);margin-bottom:22px;display:block}
+.halves{display:grid;gap:14px}
+.half{border-radius:18px;padding:22px 24px;background:var(--panel);border:1px solid var(--line)}
+.half h3{font-size:21px;margin-bottom:8px;display:flex;align-items:center;gap:10px}
+.half p{margin:0;font-size:16px;color:var(--soft)}
+.dot{width:14px;height:14px;border-radius:50%;flex:none}
+.projects{background:var(--panel)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:10px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.card .art{height:170px;background:var(--violet);display:block}
+.card .art svg{width:100%;height:100%;display:block}
+.card .body{padding:22px 24px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card .kind{font-size:14px;font-weight:800;color:var(--pink)}
+.card p{font-size:16px;color:var(--soft);margin:0}
+.card .go{margin-top:auto;padding-top:8px;font-weight:800;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+.card .go:hover,.card .go:focus-visible{text-decoration:underline}
+.also{margin-top:22px;color:var(--soft);font-size:16px}
+.cv .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(24px,5vw,72px)}
+.tl{list-style:none;margin:0;padding:0;border-left:3px solid var(--amber)}
+.tl li{position:relative;padding:0 0 26px 26px}
+.tl li::before{content:"";position:absolute;left:-10px;top:6px;width:17px;height:17px;border-radius:50%;background:var(--bg);border:3px solid var(--pink)}
+.tl .when{font-size:14px;font-weight:800;color:var(--pink);white-space:nowrap}
+.tl h3{font-size:21px;margin:2px 0 4px}
+.tl .where{font-weight:600;margin-bottom:6px}
+.tl p{font-size:16px;color:var(--soft);margin:0}
+.contact{background:var(--violet);color:var(--violet-ink)}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:center}
+.contact p{color:#e4d7f5}
+.links{display:flex;flex-wrap:wrap;gap:12px;justify-content:flex-end}
+footer{padding:22px max(5vw,16px);font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.grid .card:last-child{grid-column:1/-1}}
+@media(max-width:760px){.hero .wrap,.about .wrap,.cv .wrap,.contact .wrap{grid-template-columns:minmax(0,1fr)}
+.hero .txt{padding-bottom:0}.dish{width:100%;margin:0 0 -22% 8%}
+.links{justify-content:flex-start}}
+@media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}nav ul a{padding:10px 8px;font-size:14px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+@keyframes grow{from{transform:scale(.2);opacity:0}to{transform:scale(1);opacity:1}}
+.col{transform-box:fill-box;transform-origin:center;animation:grow 1.4s cubic-bezier(.2,.8,.2,1) both}
+</style>
+</head>
+<body>
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="me" href="#top">Iain George</a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#resume">Resume</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero band" id="top">
+  <div class="wrap">
+    <div class="txt">
+      <h1>Hi, I'm Iain.</h1>
+      <p class="lede">I'm a <b>microbiologist by day</b> and a <b>tinkerer the rest of the time</b>. I help students get their first taste of synthetic biology, and I build things at home that probably didn't need building.</p>
+      <div class="cta">
+        <a class="btn solid" href="#projects">See what I'm working on</a>
+        <a class="btn ghost" href="#contact">Say hello</a>
+      </div>
+    </div>
+    <div class="dish" aria-hidden="true"><svg id="dish" viewBox="0 0 600 600"></svg></div>
+  </div>
+</header>
+
+<section class="about band" id="about">
+  <div class="wrap">
+    <div>
+      <img class="portrait" src="images/iain-portrait.jpeg" alt="Portrait of Iain George" width="148" height="148">
+      <h2>Two kinds of curiosity</h2>
+      <p>I live in Denver, Colorado. By day I help keep food safe as a quality and food safety microbiologist at Danone.</p>
+      <p>Synthetic biology is where my science and my love of building things meet. I got hooked through the iGEM community, and these days I spend a lot of my spare time on helping others get started in it: teaching, writing about how it's taught, and helping run a competition for students and their educators.</p>
+      <p>The rest of the time I'm probably in the basement. I run a homelab of a couple of servers, a NAS and a smart home that mostly behaves. I like turning a fiddly idea into something my family actually uses, and then writing it up so someone else can build it too.</p>
+    </div>
+    <div class="halves">
+      <div class="half"><h3><span class="dot" style="background:var(--pink)"></span>By day</h3><p>Quality and food safety microbiology, plus synthetic biology education through SynBIOsis and the iGEM community.</p></div>
+      <div class="half"><h3><span class="dot" style="background:var(--amber)"></span>The rest of the time</h3><p>Home Assistant, a homelab of Xen servers and Linux VMs, and open-source projects for the home.</p></div>
+      <div class="half"><h3><span class="dot" style="background:#8b5cc4"></span>What ties them together</h3><p>Design, build, test, learn, repeat. It works for genetic circuits and for bedside clocks.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="projects band" id="projects">
+  <div class="wrap">
+    <h2>What I'm working on</h2>
+    <div class="grid">
+      <article class="card">
+        <span class="art"><svg viewBox="0 0 400 170" preserveAspectRatio="xMidYMid slice" id="art1"></svg></span>
+        <div class="body">
+          <span class="kind">Education · Organizing committee</span>
+          <h3>SynBIOsis</h3>
+          <p>An American synthetic biology competition that makes research accessible and affordable for high school and university students and their educators. Teams move through learn, design, build and test, starting with guided Interlab activities and working up to their own projects. It finishes with regional Synapse events where teams present their work.</p>
+          <a class="go" href="https://synbiosis.org">Visit synbiosis.org →</a>
+        </div>
+      </article>
+      <article class="card">
+        <span class="art"><svg viewBox="0 0 400 170" preserveAspectRatio="xMidYMid slice" id="art2"></svg></span>
+        <div class="body">
+          <span class="kind">Publication · 2024</span>
+          <h3>Teaching synthetic biology through webinars</h3>
+          <p>A perspective in <i>Frontiers in Bioengineering and Biotechnology</i> on what a global webinar series built by iGEM alumni taught us. It covers teaching both the technical side of synthetic biology and the communication skills the field needs.</p>
+          <a class="go" href="https://doi.org/10.3389/fbioe.2024.1431374">Read the paper →</a>
+        </div>
+      </article>
+      <article class="card">
+        <span class="art"><svg viewBox="0 0 400 170" preserveAspectRatio="xMidYMid slice" id="art3"></svg></span>
+        <div class="body">
+          <span class="kind">Open source · Home Assistant</span>
+          <h3>Echo Show bedside controller</h3>
+          <p>I took a second-hand Echo Show 5, freed it from Alexa with LineageOS and turned it into a calm Home Assistant bedside display. It shows a live camera feed with sound, handles the lights and dims itself overnight. The code and build notes are on GitHub under an MIT licence.</p>
+          <a class="go" href="https://github.com/iaingeorge/echo-show-bedside">See it on GitHub →</a>
+        </div>
+      </article>
+    </div>
+    <p class="also">Also tinkering on: a fully documented homelab, motion-aware lighting, and a holiday light show for the front patio.</p>
+  </div>
+</section>
+
+<section class="cv band" id="resume">
+  <div class="wrap">
+    <div>
+      <h2>A brief resume</h2>
+      <p>The short version.</p>
+    </div>
+    <ol class="tl">
+      <li><span class="when">Now</span><h3>Quality and food safety microbiologist</h3><div class="where">Danone · Louisville, Colorado</div></li>
+      <li><span class="when">Now</span><h3>Organizing committee</h3><div class="where">SynBIOsis</div><p>Helping build a synthetic biology competition for high school and university students and the educators who coach them.</p></li>
+      <li><span class="when">2024</span><h3>Published on teaching synthetic biology</h3><div class="where"><i>Frontiers in Bioengineering and Biotechnology</i></div><p>"An integrated engineering worldview of synthetic biology education through the lens of webinar based pedagogy."</p></li>
+      <li><span class="when">Earlier</span><h3>iGEM community</h3><div class="where">International Genetically Engineered Machine competition</div><p>Where I fell for synthetic biology, and where the webinar series in the paper came from.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="contact band" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>Say hello</h2>
+      <p>Whether it's synthetic biology education, a Home Assistant question or something you'd like to build, I'm happy to chat.</p>
+    </div>
+    <div class="links">
+      <a class="btn solid" href="https://www.linkedin.com/in/iaingeorge/">LinkedIn</a>
+      <a class="btn ghost" href="https://github.com/iaingeorge">GitHub</a>
+      <a class="btn ghost" href="https://synbiosis.org">SynBIOsis</a>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>© 2026 Iain George · Denver, Colorado</span><span>Microbiology, synthetic biology and a homelab</span></div></footer>
+
+<script>
+{
+const NS='http://www.w3.org/2000/svg';
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const V='#4b2079',P='#d9456f',A='#f2b93b',W='#f6f0ff';
+/* hero dish */
+const d=document.getElementById('dish');
+let g='<defs><radialGradient id="ag" cx="45%" cy="40%" r="65%"><stop offset="0" stop-color="#fff1c4"/><stop offset="1" stop-color="#f3c862"/></radialGradient><clipPath id="cp"><circle cx="300" cy="300" r="246"/></clipPath><clipPath id="lh"><rect x="0" y="0" width="300" height="600"/></clipPath><clipPath id="rh"><rect x="300" y="0" width="300" height="600"/></clipPath></defs>';
+g+='<ellipse cx="312" cy="560" rx="250" ry="26" fill="#000" opacity=".22"/>';
+g+='<circle cx="300" cy="300" r="270" fill="#e9e1f5" opacity=".28"/><circle cx="300" cy="300" r="258" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="3"/>';
+g+='<circle cx="300" cy="300" r="246" fill="url(#ag)"/>';
+g+='<g clip-path="url(#cp)">';
+/* left half: colonies */
+let cols='';
+for(let i=0;i<46;i++){const a=rnd()*Math.PI*2,r=Math.sqrt(rnd())*230,x=300+Math.cos(a)*r,y=300+Math.sin(a)*r;if(x>292)continue;const s=6+rnd()*20,c=rnd()<.55?V:(rnd()<.6?P:'#a25bd1');
+cols+=`<g class="col" style="animation-delay:${(i*0.03).toFixed(2)}s"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${s.toFixed(1)}" fill="${c}"/><circle cx="${(x-s*.3).toFixed(1)}" cy="${(y-s*.3).toFixed(1)}" r="${(s*.32).toFixed(1)}" fill="#fff" opacity=".35"/></g>`}
+g+='<g clip-path="url(#lh)">'+cols+'</g>';
+/* right half: circuit traces with pads */
+let tr='',pads='';
+for(let i=0;i<14;i++){let x=304,y=80+i*34+rnd()*10;let path=`M${x} ${y}`;let steps=2+Math.floor(rnd()*3);for(let k=0;k<steps;k++){x+=40+rnd()*70;path+=` H${x.toFixed(0)}`;if(k<steps-1){y+=(rnd()<.5?-1:1)*(16+rnd()*26);path+=` V${y.toFixed(0)}`}}
+tr+=`<path d="${path}" fill="none" stroke="${V}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`;
+pads+=`<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="9" fill="${rnd()<.5?P:V}" stroke="#fff3cc" stroke-width="3"/>`}
+g+='<g clip-path="url(#rh)">'+tr+pads+'<rect x="420" y="250" width="70" height="56" rx="6" fill="#2a1245"/><g fill="#c9b3e6">'+[0,1,2,3].map(k=>`<rect x="${428+k*15}" y="244" width="6" height="8"/><rect x="${428+k*15}" y="304" width="6" height="8"/>`).join('')+'</g></g>';
+g+='<line x1="300" y1="54" x2="300" y2="546" stroke="#fff" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round" opacity=".8"/>';
+g+='</g>';
+g+='<path d="M120 130 A246 246 0 0 1 300 54" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" opacity=".45"/>';
+d.innerHTML=g;
+/* project art */
+const art=(id,inner)=>{document.getElementById(id).innerHTML=inner};
+/* 1: four tiers as a growing row of plates */
+art('art1',`<rect width="400" height="170" fill="${V}"/>`+[0,1,2,3].map(k=>{const r=24+k*9,x=60+k*90+k*k*4;return `<circle cx="${x}" cy="${120-r}" r="${r}" fill="#fbe6a6"/><circle cx="${x}" cy="${120-r}" r="${r-5}" fill="none" stroke="${A}" stroke-width="2"/>`+Array.from({length:3+k*3},(_,j)=>{const a=j*2.4,q=(r-12)*Math.sqrt((j+1)/(3+k*3));return `<circle cx="${(x+Math.cos(a)*q).toFixed(1)}" cy="${(120-r+Math.sin(a)*q).toFixed(1)}" r="${3+k}" fill="${j%3?P:V}"/>`}).join('')}).join('')+`<rect x="0" y="120" width="400" height="50" fill="#3a1764"/>`);
+/* 2: paper pages with a plasmid on top */
+art('art2',`<rect width="400" height="170" fill="${V}"/><rect x="130" y="34" width="120" height="150" rx="6" fill="#d8c7ef" transform="rotate(-7 190 110)"/><rect x="150" y="26" width="120" height="150" rx="6" fill="${W}"/>`+[0,1,2,3,4].map(k=>`<rect x="166" y="${80+k*14}" width="${88-(k%2)*24}" height="6" rx="3" fill="#cbbbe0"/>`).join('')+`<circle cx="210" cy="54" r="18" fill="none" stroke="${P}" stroke-width="6"/><path d="M210 36 A18 18 0 0 1 228 54" fill="none" stroke="${A}" stroke-width="6"/><circle cx="310" cy="60" r="10" fill="${A}"/><circle cx="90" cy="120" r="7" fill="${P}"/>`);
+/* 3: small bedside display */
+art('art3',`<rect width="400" height="170" fill="${V}"/><rect x="0" y="132" width="400" height="38" fill="#3a1764"/><path d="M128 132 L150 50 H272 L294 132 Z" fill="#241034"/><rect x="156" y="58" width="110" height="64" rx="5" fill="#120a1b"/><text x="211" y="90" text-anchor="middle" font-family="Nunito Sans,sans-serif" font-weight="800" font-size="22" fill="${A}">10:42</text><rect x="168" y="102" width="20" height="10" rx="3" fill="${P}"/><rect x="194" y="102" width="20" height="10" rx="3" fill="#8b5cc4"/><rect x="220" y="102" width="20" height="10" rx="3" fill="#8b5cc4"/><circle cx="330" cy="96" r="22" fill="#fbe6a6" opacity=".9"/><path d="M322 118 h16 v10 h-16z" fill="#d8c7ef"/>`);
+}
+</script>
+</body>
+</html>
